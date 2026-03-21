@@ -1,10 +1,13 @@
 const mongoose = require("mongoose");
+
 const connectDB = async () => {
- mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log("✅ DB connected"))
-.catch(err => {
-    console.error("❌ DB connection error:", err.message);
-});
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("✅ DB connected");
+  } catch (error) {
+    console.error("❌ DB connection error:", error.message);
+    process.exit(1);
+  }
 };
 
 module.exports = connectDB;
